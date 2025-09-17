@@ -1,15 +1,18 @@
 import React from "react";
 import { View, Text, Button } from "react-native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import Carousels from "./Carousel";
 
 function Home({navigation}) {
   const onPress = () => {
     console.log("Button Pressed");
-    navigation.navigate("Detail", {"test": "from home"});
+    navigation.navigate("Detail");
   }
+  const Stack = createNativeStackNavigator();
   return (
     <View>
-      <Text>Home</Text>
-      <Button title="Click Me" onPress={onPress} />
+      <Button title="Go to Detail" onPress={onPress} />
+      <Carousels />  
     </View>
   );
 }

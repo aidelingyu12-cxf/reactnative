@@ -1,20 +1,21 @@
+// babel.config.js
 module.exports = function (api) {
   api.cache(true);
   return {
-    presets: ['module:babel-preset-expo'],
+    presets: ['babel-preset-expo'], // Expo 用这个；原生 RN 用 'module:metro-react-native-babel-preset'
     plugins: [
       [
-        "module-resolver",
+        'module-resolver',
         {
-          root: ["./src"], // 项目根目录
+          root: ['./src'],
           alias: {
-            "@pages": "./src/pages",
-            "@navigator": "./src/navigator"
+            '@pages': './src/pages',
+            '@navigator': './src/navigator',
           },
-          extensions: [".ts", ".tsx", ".js", ".json"],
+          extensions: ['.ts', '.tsx', '.js', '.json'],
         },
-      ]
-    ]
+      ],
+      'react-native-reanimated/plugin', // ✅ 必须是最后一个
+    ],
   };
 };
-

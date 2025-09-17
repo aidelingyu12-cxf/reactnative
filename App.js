@@ -4,6 +4,7 @@ import { StyleSheet, Text, View, Button } from 'react-native';
 import Navigator from './src/navigator';
 import BottomTabs from './src/navigator/BottomTabs';
 
+
 export default function App() {
   return (
     <BottomTabs />
